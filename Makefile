@@ -1,10 +1,13 @@
 .DEFAULT_GOAL := local
 .PHONY: local setup build decrypt help
 
-local: index.html ## Build (if changed) and open both encrypted and decrypted pages locally
+local: index.html src/dev.html ## Build (if changed) and open encrypted and local dev pages
 	@(sleep 0.5 && open http://localhost:8000/) &
-	@(sleep 0.5 && open http://localhost:8000/src/) &
+	@(sleep 0.5 && open http://localhost:8000/src/dev.html) &
 	python3 -m http.server 8000
+
+src/dev.html: src/index.html dev.js
+	sed 's|</body>|<script src="../dev.js"></script>\n</body>|' src/index.html > src/dev.html
 
 setup: ## Install dependencies, create .env, and decrypt initial file
 	chmod +x setup.sh
@@ -25,4 +28,3 @@ decrypt: ## Decrypt root index.html into src/index.html
 help: ## Show available make targets
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) \
 		| awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
-
