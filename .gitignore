@@ -1,0 +1,9 @@
+# Secrets & local source
+.env
+src/
+
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store

@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "devDependencies": {
+    "dotenv-cli": "^8.0.0",
+    "staticrypt": "^3.3.2"
+  }
+}
